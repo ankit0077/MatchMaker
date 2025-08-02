@@ -6,13 +6,33 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7CF3F6A66E7CAFC2E984C039 /* Pods_MatchMaker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13BE521000935258D3EA635 /* Pods_MatchMaker.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		0D27F2A61CB4A56F326A6117 /* Pods-MatchMaker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MatchMaker.debug.xcconfig"; path = "Target Support Files/Pods-MatchMaker/Pods-MatchMaker.debug.xcconfig"; sourceTree = "<group>"; };
 		5A3E2C9A2E3DB55B0060093F /* MatchMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MatchMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A13BE521000935258D3EA635 /* Pods_MatchMaker.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MatchMaker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFFD04E53D50A86A507B55D7 /* Pods-MatchMaker.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MatchMaker.release.xcconfig"; path = "Target Support Files/Pods-MatchMaker/Pods-MatchMaker.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5A3E2CAC2E3DB9890060093F /* Exceptions for "MatchMaker" folder in "MatchMaker" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5A3E2C992E3DB55B0060093F /* MatchMaker */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5A3E2C9C2E3DB55B0060093F /* MatchMaker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5A3E2CAC2E3DB9890060093F /* Exceptions for "MatchMaker" folder in "MatchMaker" target */,
+			);
 			path = MatchMaker;
 			sourceTree = "<group>";
 		};
@@ -23,17 +43,37 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7CF3F6A66E7CAFC2E984C039 /* Pods_MatchMaker.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		360A83E01F53DD9F6D117906 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				0D27F2A61CB4A56F326A6117 /* Pods-MatchMaker.debug.xcconfig */,
+				CFFD04E53D50A86A507B55D7 /* Pods-MatchMaker.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		4C7C83AC45D4BB79AB5F094D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A13BE521000935258D3EA635 /* Pods_MatchMaker.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		5A3E2C912E3DB55B0060093F = {
 			isa = PBXGroup;
 			children = (
 				5A3E2C9C2E3DB55B0060093F /* MatchMaker */,
 				5A3E2C9B2E3DB55B0060093F /* Products */,
+				360A83E01F53DD9F6D117906 /* Pods */,
+				4C7C83AC45D4BB79AB5F094D /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -52,9 +92,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5A3E2CA52E3DB55C0060093F /* Build configuration list for PBXNativeTarget "MatchMaker" */;
 			buildPhases = (
+				2CBA59756ABF98B18EF98596 /* [CP] Check Pods Manifest.lock */,
 				5A3E2C962E3DB55B0060093F /* Sources */,
 				5A3E2C972E3DB55B0060093F /* Frameworks */,
 				5A3E2C982E3DB55B0060093F /* Resources */,
+				FD26D34FA36394F98A33C88A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -64,8 +106,6 @@
 				5A3E2C9C2E3DB55B0060093F /* MatchMaker */,
 			);
 			name = MatchMaker;
-			packageProductDependencies = (
-			);
 			productName = MatchMaker;
 			productReference = 5A3E2C9A2E3DB55B0060093F /* MatchMaker.app */;
 			productType = "com.apple.product-type.application";
@@ -113,6 +153,52 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2CBA59756ABF98B18EF98596 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-MatchMaker-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FD26D34FA36394F98A33C88A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MatchMaker/Pods-MatchMaker-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MatchMaker/Pods-MatchMaker-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MatchMaker/Pods-MatchMaker-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		5A3E2C962E3DB55B0060093F /* Sources */ = {
@@ -246,18 +332,23 @@
 		};
 		5A3E2CA62E3DB55C0060093F /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0D27F2A61CB4A56F326A6117 /* Pods-MatchMaker.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MatchMaker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -273,18 +364,23 @@
 		};
 		5A3E2CA72E3DB55C0060093F /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CFFD04E53D50A86A507B55D7 /* Pods-MatchMaker.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MatchMaker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

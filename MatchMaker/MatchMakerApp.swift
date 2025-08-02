@@ -11,7 +11,7 @@ import SwiftUI
 struct MatchMakerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MatchList()
         }
     }
 }
