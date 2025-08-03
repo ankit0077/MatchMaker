@@ -15,10 +15,10 @@ struct ProfileCardView: View {
     
     var body: some View {
         ZStack {
-            // Background image
+            ///Background image
             profileImageView(profile.picture?.large ?? "")
             
-            // Centered Stamp Overlay
+            ///Centered Stamp Overlay
             if (profile.isAccepted ?? false) {
                 StampView(text: "Accepted", color: .green)
                     .transition(.scale.combined(with: .opacity))
@@ -27,12 +27,12 @@ struct ProfileCardView: View {
                     .transition(.scale.combined(with: .opacity))
             }
             
-            // Bottom overlays: gradient + buttons + info
+            ///Bottom overlays: gradient + buttons + info
             VStack() {
                 Spacer()
                 
                 ZStack(alignment: .bottom) {
-                    //Gradient overlay
+                    ///Gradient overlay
                     LinearGradient(
                         gradient: Gradient(colors: [Color.black.opacity(0.0), Color.black.opacity(1)]), startPoint: .center, endPoint: .bottom
                     )
@@ -40,9 +40,9 @@ struct ProfileCardView: View {
                     .frame(height: 300)
                     .frame(maxWidth: .infinity)
                     
-                    //Info + Actions buttons
+                    ///Info + Actions buttons
                     VStack(spacing: 16) {
-                        //Actions Buttons
+                        ///Actions Buttons
                         if !(profile.isAccepted ?? false) && !(profile.isRejected ?? false) {
                             HStack(spacing: 20) {
                                 Button {
@@ -70,7 +70,7 @@ struct ProfileCardView: View {
                             }
                         }
                         
-                        //Info
+                        ///Info
                         HStack(alignment: .top, spacing: 6) {
                             Circle()
                                 .fill(Color.green)
@@ -83,7 +83,7 @@ struct ProfileCardView: View {
                                 
                                 infoView(icon: "calendar.circle.fill", text: "\(profile.dob?.age ?? 0)")
                                 infoView(icon: "person.2.fill", text: profile.gender ?? "--")
-                                infoView(icon: "location.fill", text: "\(profile.location?.street?.number ?? 0) \(profile.location?.street?.name ?? "--"), \(profile.location?.city ?? "--"), \(profile.location?.state ?? "--"), \(profile.location?.country ?? "--"), \(profile.location?.postcode?.value ?? "--")")
+                                infoView(icon: "location.fill", text: "\(profile.location?.street?.number ?? 0) \(profile.location?.street?.name ?? "--"), \(profile.location?.city ?? "--"), \(profile.location?.state ?? "--"), \(profile.location?.country ?? "--")")
                             }
                             
                             Spacer()
@@ -123,7 +123,7 @@ struct ProfileCardView: View {
                 .clipped()
                 .cornerRadius(20)
         } else {
-            // Fallback if URL is nil or invalid
+            ///Fallback if URL is nil or invalid
             Rectangle()
                 .fill(Color.gray.opacity(0.3))
                 .frame(width: width, height: height)
@@ -142,5 +142,5 @@ struct ProfileCardView: View {
 
 
 #Preview {
-    ProfileCardView(profile: ProfileUserData(gender: "female", name: NameData(title: "Ms", first: "Test", last: "Test"), id: nil, picture: PictureData(large: "https://randomuser.me/api/portraits/women/23.jpg", medium: nil, thumbnail: nil), location: LocationData(street: StreetData(number: 8054, name: "Coastal Highway"), city: "Vanier", state: "Nova Scotia", country: "Canada", postcode: StringCodable("Z3G 5A8")), dob: DobData(age: 26)))
+    ProfileCardView(profile: ProfileUserData(gender: "female", name: NameData(title: "Ms", first: "Test", last: "Test"), id: nil, picture: PictureData(large: "https://randomuser.me/api/portraits/women/23.jpg"), location: LocationData(street: StreetData(number: 8054, name: "Coastal Highway"), city: "Vanier", state: "Nova Scotia", country: "Canada"), dob: DobData(age: 26)))
 }

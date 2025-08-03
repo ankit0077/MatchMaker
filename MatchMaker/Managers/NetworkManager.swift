@@ -14,23 +14,24 @@ class NetworkManager {
     private init() {}
     
     private var cancellables = Set<AnyCancellable>()
-    private let baseURL = "https://randomuser.me/api/?"
     
-    func getData<T: Decodable>(page:Int, type: T.Type) -> Future<T, Error> {
+    ///generic func to fetch data
+    func getData<T: Decodable>(from endPoint: EndPoint, type: T.Type) -> Future<T, Error> {
         return Future<T, Error> { [weak self] promise in
-            guard let self = self, let url = URL(string: "\(self.baseURL)page=\(page)&results=50") else {
-                return promise(.failure(NetworkError.invalidURL))
+            ///Ensure self exists and URL is valid
+            guard let self = self, let url = endPoint.url else {
+                return promise(.failure(NetworkError.invalidURL)) ///give error if invalid url
             }
             
             URLSession.shared.dataTaskPublisher(for: url)
                 .tryMap { (data, response) -> Data in
                     guard let httpResponse = response as? HTTPURLResponse, 200...299 ~= httpResponse.statusCode else {
-                        throw NetworkError.responseError
+                        throw NetworkError.responseError ///give error if receive unexpected status code
                     }
                     return data
                 }
-                .decode(type: T.self, decoder: JSONDecoder())
-                .receive(on: RunLoop.main)
+                .decode(type: T.self, decoder: JSONDecoder()) ///decode
+                .receive(on: RunLoop.main) ///ui ipdate on main thread
                 .sink(receiveCompletion: { (completion) in
                     if case let .failure(error) = completion {
                         switch error {
@@ -42,9 +43,8 @@ class NetworkManager {
                             promise(.failure(NetworkError.unknown))
                         }
                     }
-                }, receiveValue: { promise(.success($0)) })
-                .store(in: &self.cancellables)
-
+                }, receiveValue: { promise(.success($0)) }) /// Pass  value to the caller
+                .store(in: &self.cancellables) ///Store subscription to keep ongoing
         }
     }
 }
