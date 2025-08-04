@@ -16,6 +16,7 @@ class MatchListViewModel: ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
     private let coreDataManager = CoreDataManager.shared
+    private let networkMonitor = NetworkMonitor.shared
     private var currentPage = 1
     private var isLastPage = false
 
@@ -24,6 +25,19 @@ class MatchListViewModel: ObservableObject {
     func getMatchList(isNextPage: Bool = false) {
         isLoading = true
         errorMessage = nil
+        
+        //if no internet get data from core data
+        guard networkMonitor.isConnected else {
+            Task {
+                self.profileList = await coreDataManager.fetchProfiles()
+                self.isLoading = false
+                
+                if self.profileList.isEmpty {
+                    self.errorMessage = "No internet connection and no cached data found"
+                }
+            }
+            return
+        }
 
         NetworkManager.shared.getData(from: .matchList(page: currentPage, results: 10, seed: "abc"), type: ProfileUserDataList.self)
             .receive(on: DispatchQueue.main)
@@ -84,6 +98,15 @@ class MatchListViewModel: ObservableObject {
 
                         ///adding to core data
                         await self.coreDataManager.saveProfiles(newProfiles)
+                        
+                        ///save images to file system
+                        await withTaskGroup(of: Void.self) { group in
+                            for profile in newProfiles {
+                                group.addTask {
+                                    await ImageFileManager.shared.saveProfileImage(profile: profile)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -102,5 +125,3 @@ class MatchListViewModel: ObservableObject {
         }
     }
 }
-
-

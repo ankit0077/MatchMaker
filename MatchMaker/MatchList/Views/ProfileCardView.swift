@@ -114,27 +114,42 @@ struct ProfileCardView: View {
     
     @ViewBuilder
     func profileImageView(_ urlString: String?, width: CGFloat = 350, height: CGFloat = 500) -> some View {
-        if let urlStr = urlString, let url = URL(string: urlStr) {
-            WebImage(url: url)
-                .resizable()
-                .indicator(.activity)
-                .aspectRatio(contentMode: .fill)
-                .frame(width: width, height: height)
-                .clipped()
-                .cornerRadius(20)
+        let defaultImageView = Rectangle()
+            .fill(Color.gray.opacity(0.3))
+            .frame(width: width, height: height)
+            .overlay(
+                Image(systemName: "person.crop.rectangle")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundColor(.white.opacity(0.7))
+                    .padding(40)
+            )
+            .cornerRadius(20)
+        
+        if let urlString = urlString, let url = URL(string: urlString) {
+            let imageName = url.lastPathComponent
+            
+            if let localImage = ImageFileManager.shared.loadImage(named: imageName) {
+                ///show local image
+                Image(uiImage: localImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: width, height: height)
+                    .clipped()
+                    .cornerRadius(20)
+            } else {
+                ///if image not available locally fetch from internet
+                WebImage(url: url)
+                    .resizable()
+                    .indicator(.activity)
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: width, height: height)
+                    .clipped()
+                    .cornerRadius(20)
+            }
         } else {
-            ///Fallback if URL is nil or invalid
-            Rectangle()
-                .fill(Color.gray.opacity(0.3))
-                .frame(width: width, height: height)
-                .overlay(
-                    Image(systemName: "person.crop.rectangle")
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundColor(.white.opacity(0.7))
-                        .padding(40)
-                )
-                .cornerRadius(20)
+            ///Invalid url show placeholder
+            defaultImageView
         }
     }
 }

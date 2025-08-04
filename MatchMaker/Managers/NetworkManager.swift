@@ -47,4 +47,16 @@ class NetworkManager {
                 .store(in: &self.cancellables) ///Store subscription to keep ongoing
         }
     }
+    
+    ///dowloading image data
+    func downloadImageData(from url: URL) async throws -> Data {
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        guard let httpResponse = response as? HTTPURLResponse,
+              200...299 ~= httpResponse.statusCode else {
+            throw NetworkError.responseError ///give error if receive unexpected status code
+        }
+        
+        return data
+    }
 }

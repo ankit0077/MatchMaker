@@ -14,10 +14,25 @@ struct MatchList: View {
     var body: some View {
         NavigationView {
             ZStack {
-                ScrollView {
-                    LazyVStack {
-                        ForEach(viewModel.profileList) { profile in
-                            profileCard(for: profile)///profile card
+                if viewModel.profileList.isEmpty && !viewModel.isLoading {
+                    /// Show when there’s no data and not loading
+                    VStack(spacing: 10) {
+                        Image(systemName: "person.crop.circle.badge.exclamationmark")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 80, height: 80)
+                            .foregroundColor(.gray)
+                        
+                        Text("No profiles available")
+                            .font(.headline)
+                            .foregroundColor(.gray)
+                    }
+                }else {
+                    ScrollView {
+                        LazyVStack {
+                            ForEach(viewModel.profileList) { profile in
+                                profileCard(for: profile)///profile card
+                            }
                         }
                     }
                 }
